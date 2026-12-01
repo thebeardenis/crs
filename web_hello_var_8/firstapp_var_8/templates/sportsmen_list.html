@@ -1,0 +1,9 @@
+<h2>Список спортсменов</h2>
+<ul>
+    {% for s in sportsmen %}
+        <li>{{ s.name }} — {{ s.sport }} — {{ s.rank }}</li>
+    {% empty %}
+        <li>Нет данных</li>
+    {% endfor %}
+</ul>
+{% include 'navigator.html' %}

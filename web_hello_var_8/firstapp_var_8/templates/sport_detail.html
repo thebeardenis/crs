@@ -1,0 +1,7 @@
+<h2>Вид спорта id = {{ sport_id }}</h2>
+{% if sport %}
+    <p>{{ sport.name }}</p>
+{% else %}
+    <p>Вид спорта не найден</p>
+{% endif %}
+{% include 'navigator.html' %}

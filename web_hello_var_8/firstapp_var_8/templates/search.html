@@ -1,0 +1,14 @@
+<h2>Поиск спортсмена</h2>
+<form method="get">
+    Имя: <input type="text" name="q" value="{{ query }}">
+    Разряд: <input type="text" name="rank" value="{{ rank }}">
+    <button type="submit">Найти</button>
+</form>
+<ul>
+    {% for s in sportsmen %}
+        <li>{{ s.name }} — {{ s.sport }} — {{ s.rank }}</li>
+    {% empty %}
+        <li>Ничего не найдено</li>
+    {% endfor %}
+</ul>
+{% include 'navigator.html' %}

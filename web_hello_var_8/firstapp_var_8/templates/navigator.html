@@ -1,0 +1,13 @@
+<h2>Навигатор по теме «Спортсмен»</h2>
+<ul>
+    <li><a href="{% url 'index' %}">Главная</a></li>
+    <li><a href="{% url 'sportsmen_list' %}">Список спортсменов</a></li>
+    <li><a href="{% url 'sport_detail' 1 %}">Вид спорта (по id)</a></li>
+    <li><a href="{% url 'sportsman_by_rank' 'КМС' %}">Спортсмены по разряду (строка)</a></li>
+    <li><a href="{% url 'competition_year' 2024 %}">Соревнования по году</a></li>
+    <li><a href="{% url 'results_page' %}">Результаты (страница по умолчанию)</a></li>
+    <li><a href="{% url 'search_sportsman' %}">Поиск спортсмена (GET-параметры)</a></li>
+    <li><a href="{% url 'go_to_results' %}">Переадресация на результаты</a></li>
+    <li><a href="{% url 'tablica_txt' %}">Таблицы из TXT</a></li>
+    <li><a href="{% url 'tablica_xlsx' %}">Таблицы из XLSX</a></li>
+</ul>

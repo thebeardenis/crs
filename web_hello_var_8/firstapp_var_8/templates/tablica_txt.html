@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+
+{% block title %}Данные из TXT — Спортсмен{% endblock %}
+{% block header %}Таблицы из текстовых файлов{% endblock %}
+
+{% block content %}
+    <h2>Простые данные</h2>
+    <div class="simple-data">
+        <p>Заголовок: {{ simple_data.title }}</p>
+        <p>Количество спортсменов: {{ simple_data.count_sportsmen }}</p>
+        <p>Количество соревнований: {{ simple_data.count_competitions }}</p>
+        <p>Данные актуальны: {{ simple_data.is_actual }}</p>
+        <p>Число π: {{ simple_data.pi }}</p>
+        <p>Год: {{ simple_data.year }}</p>
+    </div>
+
+    <h2>Сложные данные</h2>
+    <p><strong>Список разрядов:</strong> {{ ranks_list|join:", " }}</p>
+    <p><strong>Кортеж видов спорта:</strong> {{ sports_tuple|join:", " }}</p>
+    <p><strong>Словарь статистики:</strong></p>
+    <ul>
+        {% for sport, count in stats_dict.items %}
+            <li>{{ sport }} — {{ count }}</li>
+        {% endfor %}
+    </ul>
+
+    <h2>Спортсмены (из sportsmen.txt)</h2>
+    <table>
+        <tr>
+            <th>ФИО</th>
+            <th>Вид спорта</th>
+            <th>Разряд</th>
+        </tr>
+        {% for s in sportsmen %}
+            <tr>
+                <td>{{ s.0 }}</td>
+                <td>{{ s.1 }}</td>
+                <td>{{ s.2 }}</td>
+            </tr>
+        {% empty %}
+            <tr><td colspan="3">Нет данных</td></tr>
+        {% endfor %}
+    </table>
+
+    <h2>Соревнования (из competitions.txt)</h2>
+    <table>
+        <tr>
+            <th>Название</th>
+            <th>Год</th>
+            <th>Вид спорта</th>
+        </tr>
+        {% for c in competitions %}
+            <tr>
+                <td>{{ c.0 }}</td>
+                <td>{{ c.1 }}</td>
+                <td>{{ c.2 }}</td>
+            </tr>
+        {% endfor %}
+    </table>
+
+    <h2>Изображение</h2>
+    <!-- Если используете static -->
+    {% load static %}
+    <img src="{% static 'images/sport.jpg' %}" alt="Спорт">
+{% endblock %}

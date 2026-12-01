@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+
+{% block title %}Данные из XLSX — Спортсмен{% endblock %}
+{% block header %}Таблицы из Excel{% endblock %}
+
+{% block content %}
+    <h2>Спортсмены из sportsmen.xlsx</h2>
+    <table>
+        <tr>
+            {% for h in headers %}
+                <th>{{ h }}</th>
+            {% endfor %}
+        </tr>
+        {% for row in rows %}
+            <tr>
+                {% for cell in row %}
+                    <td>{{ cell }}</td>
+                {% endfor %}
+            </tr>
+        {% endfor %}
+    </table>
+{% endblock %}

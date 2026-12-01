@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Спортсмен{% endblock %}</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; background: #f5f5f5; }
+        header { background: #2c3e50; color: white; padding: 10px 20px; }
+        nav { background: #34495e; padding: 10px; }
+        nav a { color: white; margin-right: 15px; text-decoration: none; }
+        nav a:hover { text-decoration: underline; }
+        table { border-collapse: collapse; width: 100%; margin-top: 15px; }
+        th, td { border: 1px solid #ccc; padding: 6px 10px; text-align: left; }
+        th { background: #ecf0f1; }
+        .footer { margin-top: 30px; color: #777; font-size: 0.9em; }
+        img { max-width: 300px; margin: 10px 0; }
+        .simple-data { background: #eaf2f8; padding: 10px; border-left: 4px solid #3498db; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>{% block header %}Спортивный клуб{% endblock %}</h1>
+    </header>
+    <nav>
+        <a href="{% url 'index' %}">Главная</a>
+        <a href="{% url 'sportsmen_list' %}">Спортсмены</a>
+        <a href="{% url 'tablica_txt' %}">Таблицы TXT</a>
+        <a href="{% url 'tablica_xlsx' %}">Таблицы XLSX</a>
+    </nav>
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+    <div class="footer">Курсовая работа. Тема: Спортсмен</div>
+</body>
+</html>

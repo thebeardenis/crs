@@ -1,0 +1,9 @@
+<h2>Соревнования за {{ year }} год</h2>
+<ul>
+    {% for c in competitions %}
+        <li>{{ c.name }} ({{ c.year }})</li>
+    {% empty %}
+        <li>Соревнований не найдено</li>
+    {% endfor %}
+</ul>
+{% include 'navigator.html' %}
