@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+
+{% block title %}Спортсмен добавлен{% endblock %}
+{% block header %}Спортсмен успешно добавлен{% endblock %}
+
+{% block content %}
+    <h2>Данные из формы:</h2>
+    <table>
+        <tr><th>ФИО</th><td>{{ data.full_name }}</td></tr>
+        <tr><th>Возраст</th><td>{{ data.age }}</td></tr>
+        <tr><th>Город</th><td>{{ data.city }}</td></tr>
+        <tr><th>Вид спорта</th><td>{{ data.sport }}</td></tr>
+        <tr><th>Разряд</th><td>{{ data.rank }}</td></tr>
+        <tr>
+            <th>Соревнования</th>
+            <td>
+                {% if data.competitions %}
+                    {{ data.competitions|join:", " }}
+                {% else %}
+                    не выбраны
+                {% endif %}
+            </td>
+        </tr>
+        <tr><th>Дата рождения</th><td>{{ data.birth_date }}</td></tr>
+        <tr><th>Комментарий</th><td>{{ data.comment }}</td></tr>
+    </table>
+
+    <p><a href="{% url 'add_sportsman' %}">Добавить ещё одного</a></p>
+    <p><a href="{% url 'tablica_txt' %}">Посмотреть таблицу спортсменов</a></p>
+{% endblock %}

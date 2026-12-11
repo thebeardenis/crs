@@ -2,9 +2,52 @@ from django.shortcuts import render, redirect
 import os
 from django.conf import settings
 from openpyxl import load_workbook
+from .forms import SportsmanForm, RANKS_CHOICES, SPORTS_CHOICES
+
+
 
 TABLICA_DIR = os.path.join(settings.BASE_DIR, 'firstapp_var_8', 'tablica')
 
+
+def add_sportsman(request):
+    if request.method == 'POST':
+        form = SportsmanForm(request.POST)
+        if form.is_valid():
+            # Сохраняем данные в текстовый файл (дописываем в конец)
+            path = os.path.join(TABLICA_DIR, 'sportsmen.txt')
+            with open(path, 'a', encoding='utf-8') as f:
+                f.write(
+                    f"{form.cleaned_data['full_name']};"
+                    f"{form.cleaned_data['sport']};"
+                    f"{form.cleaned_data['rank']}\n"
+                )
+            # Передаём данные в сессию, чтобы показать на другой странице
+            request.session['last_added'] = {
+                'full_name': form.cleaned_data['full_name'],
+                'age': form.cleaned_data['age'],
+                'city': form.cleaned_data['city'],
+                'sport': form.cleaned_data['sport'],
+                'rank': form.cleaned_data['rank'],
+                'competitions': form.cleaned_data['competitions'],
+                'birth_date': str(form.cleaned_data['birth_date']) if form.cleaned_data['birth_date'] else '',
+                'comment': form.cleaned_data['comment'],
+            }
+            return redirect('add_sportsman_success')  # GET-запрос
+    else:
+        form = SportsmanForm()
+
+    return render(request, 'add_sportsman.html', {
+        'form': form,
+    })
+
+
+def add_sportsman_success(request):
+    last_added = request.session.get('last_added')
+    if not last_added:
+        return redirect('add_sportsman')
+    return render(request, 'add_sportsman_success.html', {
+        'data': last_added,
+    })
 
 def read_txt_file(filename):
     path = os.path.join(TABLICA_DIR, filename)

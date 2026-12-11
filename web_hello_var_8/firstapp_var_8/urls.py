@@ -4,6 +4,9 @@ from . import views
 urlpatterns = [
     path('', views.index, name='index'),
 
+    path('add-sportsman/', views.add_sportsman, name='add_sportsman'),
+    path('add-sportsman/success/', views.add_sportsman_success, name='add_sportsman_success'),
+
     path('tablica/txt/', views.tablica_txt, name='tablica_txt'),
     path('tablica/xlsx/', views.tablica_xlsx, name='tablica_xlsx'),
 
