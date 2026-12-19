@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Медицинские карты (Задача 2.4 — 1:1 PostgreSQL)</title>
+    <style>
+        table { border-collapse: collapse; width: 100%; margin-top: 15px; }
+        th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+        th { background-color: #f4f4f4; }
+    </style>
+</head>
+<body>
+    <h1>Медицинские карты спортсменов (Связь 1 к 1 — PostgreSQL)</h1>
+    <p>
+        <a href="{% url 'index' %}">← На главную</a> |
+        <a href="{% url 'db_sportsman_create' %}">+ Добавить спортсмена</a> |
+        <a href="{% url 'db_medcard_create' %}"><b>+ Оформить медкарту</b></a>
+    </p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Спортсмен (1:1)</th>
+                <th>Номер полиса</th>
+                <th>Группа здоровья</th>
+                <th>Дата медосмотра</th>
+                <th>Допуск</th>
+                <th>Действия</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for c in cards %}
+            <tr>
+                <td>{{ c.id }}</td>
+                <td><b>{{ c.sportsman.full_name }}</b></td>
+                <td>{{ c.policy_number }}</td>
+                <td>{{ c.health_group }}</td>
+                <td>{{ c.exam_date }}</td>
+                <td>{% if c.is_admitted %}Допущен{% else %}Не допущен{% endif %}</td>
+                <td>
+                    <a href="{% url 'db_medcard_update' c.pk %}">Изменить</a> |
+                    <a href="{% url 'db_medcard_delete' c.pk %}">Удалить</a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="7">Медкарт пока нет. Сначала создайте разряд и спортсмена, затем оформите медкарту.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</body>
+</html>

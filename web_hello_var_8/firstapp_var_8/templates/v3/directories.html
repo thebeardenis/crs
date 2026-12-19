@@ -1,0 +1,106 @@
+{% extends 'v3/base_v3.html' %}
+
+{% block title %}Справочники и связь 1:1{% endblock %}
+
+{% block content %}
+    <h1>Справочники системы (Рисунки и связь 1 к 1)</h1>
+
+    <h2>1. Виды спорта и Регламенты (Связь 1 к 1)</h2>
+    <p>
+        <a href="{% url 'v3_sport_create' %}" class="btn btn-green">+ Добавить вид спорта (с эмблемой)</a>
+        <a href="{% url 'v3_rule_create' %}" class="btn">+ Добавить регламент (1 к 1)</a>
+    </p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Эмблема</th>
+                <th>Вид спорта</th>
+                <th>Тип</th>
+                <th>Регламент (Связь 1 к 1)</th>
+                <th>Файл нормативов</th>
+                <th>Действия</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for s in sports %}
+            <tr>
+                <td>
+                    {% if s.emblem %}
+                        <img src="{{ s.emblem.url }}" alt="{{ s.name }}" class="thumb">
+                    {% else %}
+                        —
+                    {% endif %}
+                </td>
+                <td><b>{{ s.name }}</b><br><small>{{ s.description|truncatechars:60 }}</small></td>
+                <td>{% if s.is_team %}Командный{% else %}Личный{% endif %}</td>
+                <td>
+                    {% if s.rule %}
+                        <b>{{ s.rule.federation }}</b><br>
+                        <small>Мин. возраст: {{ s.rule.min_age }} лет (от {{ s.rule.updated_at }})</small>
+                    {% else %}
+                        <small style="color: #6b7280;">Регламент не задан</small>
+                    {% endif %}
+                </td>
+                <td>
+                    {% if s.rule and s.rule.regulations_file %}
+                        <a href="{{ s.rule.regulations_file.url }}" target="_blank">Открыть файл</a>
+                    {% else %}
+                        —
+                    {% endif %}
+                </td>
+                <td>
+                    <a href="{% url 'v3_sport_update' s.pk %}" class="btn">Вид спорта</a>
+                    {% if s.rule %}
+                        <a href="{% url 'v3_rule_update' s.rule.pk %}" class="btn btn-gray">Регламент</a>
+                    {% endif %}
+                </td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="6">Видов спорта пока нет.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <h2>2. Справочник спортсменов (с фотографиями)</h2>
+    <p>
+        <a href="{% url 'v3_sportsman_create' %}" class="btn btn-green">+ Добавить спортсмена (с фото)</a>
+    </p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Фото</th>
+                <th>ФИО</th>
+                <th>Пол / Возраст</th>
+                <th>Город</th>
+                <th>Разряд</th>
+                <th>Основной вид спорта</th>
+                <th>Действия</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for sp in sportsmen %}
+            <tr>
+                <td>
+                    {% if sp.photo %}
+                        <img src="{{ sp.photo.url }}" alt="{{ sp.full_name }}" class="thumb">
+                    {% else %}
+                        —
+                    {% endif %}
+                </td>
+                <td><b>{{ sp.full_name }}</b></td>
+                <td>{{ sp.get_gender_display }}, {{ sp.age }} лет</td>
+                <td>{{ sp.city|default:"—" }}</td>
+                <td>{{ sp.rank.code }}</td>
+                <td>{{ sp.sport.name|default:"—" }}</td>
+                <td>
+                    <a href="{% url 'v3_sportsman_update' sp.pk %}" class="btn">Изменить</a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="7">Спортсменов пока нет.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}

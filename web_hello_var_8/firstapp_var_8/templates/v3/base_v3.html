@@ -1,0 +1,57 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Спортивный портал — Задача 3{% endblock %}</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f4f6f9; color: #222; margin: 0; padding: 0; }
+        header { background-color: #1e3a8a; color: #fff; padding: 14px 28px; display: flex; align-items: center; justify-content: space-between; }
+        .brand { display: flex; align-items: center; gap: 12px; }
+        .brand img { width: 42px; height: 42px; }
+        nav a { color: #e0e7ff; text-decoration: none; margin-left: 18px; font-weight: bold; }
+        nav a:hover { color: #ffffff; text-decoration: underline; }
+        .container { max-width: 1180px; margin: 24px auto; background: #fff; padding: 24px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+        h1, h2 { color: #1e3a8a; margin-top: 0; }
+        table { width: 100%; border-collapse: collapse; margin-top: 16px; margin-bottom: 24px; }
+        th, td { border: 1px solid #d1d5db; padding: 10px; text-align: left; vertical-align: middle; }
+        th { background-color: #eff6ff; color: #1e3a8a; }
+        tr:nth-child(even) { background-color: #f9fafb; }
+        .btn { display: inline-block; padding: 8px 14px; background-color: #2563eb; color: #fff; text-decoration: none; border-radius: 5px; border: none; cursor: pointer; font-size: 14px; }
+        .btn:hover { background-color: #1d4ed8; }
+        .btn-green { background-color: #059669; }
+        .btn-green:hover { background-color: #047857; }
+        .btn-red { background-color: #dc2626; }
+        .btn-red:hover { background-color: #b91c1c; }
+        .btn-gray { background-color: #6b7280; }
+        .thumb { width: 54px; height: 54px; object-fit: cover; border-radius: 6px; border: 1px solid #ccc; }
+        .filter-box { background: #f8fafc; padding: 12px; border: 1px solid #e2e8f0; border-radius: 6px; margin-bottom: 16px; display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+        .errorlist { color: #dc2626; background: #fef2f2; border: 1px solid #fecaca; padding: 8px 12px; border-radius: 4px; list-style: none; margin: 6px 0; }
+        form p { margin-bottom: 14px; }
+        form label { font-weight: bold; display: block; margin-bottom: 4px; }
+        form input[type="text"], form input[type="number"], form input[type="date"], form input[type="time"], form select, form textarea {
+            width: 100%; max-width: 480px; padding: 8px; border: 1px solid #cbd5e1; border-radius: 4px; box-sizing: border-box;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="brand">
+            <img src="{% static 'images/logo.svg' %}" alt="Логотип">
+            <div>
+                <div style="font-size: 18px; font-weight: bold;">Спорт-Учёт (PostgreSQL — Задача 3)</div>
+                <div style="font-size: 12px; color: #cbd5e1;">Вариант 8: Спортсмен</div>
+            </div>
+        </div>
+        <nav>
+            <a href="{% url 'index' %}">На главную</a>
+            <a href="{% url 'v3_results_list' %}">Главная таблица (Протоколы)</a>
+            <a href="{% url 'v3_directories' %}">Справочники и 1:1</a>
+        </nav>
+    </header>
+
+    <div class="container">
+        {% block content %}{% endblock %}
+    </div>
+</body>
+</html>

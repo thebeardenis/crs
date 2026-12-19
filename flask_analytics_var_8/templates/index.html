@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Flask: Чтение и фильтрация данных (ORM)</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 24px; background: #f8fafc; }
+        table { border-collapse: collapse; width: 100%; background: #fff; margin-bottom: 24px; }
+        th, td { border: 1px solid #cbd5e1; padding: 8px 12px; text-align: left; }
+        th { background: #1e3a8a; color: #fff; }
+        a.nav { display: inline-block; padding: 8px 14px; background: #2563eb; color: #fff; text-decoration: none; border-radius: 5px; margin-bottom: 16px; }
+        .filter-form { background: #e2e8f0; padding: 12px; border-radius: 6px; margin-bottom: 16px; display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+        .filter-form input, .filter-form select { padding: 6px 10px; border: 1px solid #94a3b8; border-radius: 4px; }
+        .filter-form button { padding: 6px 14px; background: #1e3a8a; color: #fff; border: none; border-radius: 4px; cursor: pointer; }
+        .reset-link { color: #334155; text-decoration: underline; font-size: 14px; }
+    </style>
+</head>
+<body>
+    <h1>Flask-приложение: Чтение и фильтрация данных (SQLAlchemy ORM)</h1>
+    <a href="/analytics" class="nav">Перейти к аналитике данных (Сырой SQL / psycopg2) →</a>
+
+    <form method="get" action="/" class="filter-form">
+        <label>Город спортсмена:
+            <input type="text" name="city" value="{{ city_filter }}" placeholder="Например: Ярославль">
+        </label>
+
+        <label>Вид спорта (в протоколах):
+            <select name="sport_id">
+                <option value="">-- Все виды спорта --</option>
+                {% for sp in sports %}
+                <option value="{{ sp.id }}" {% if sport_id == sp.id|string %}selected{% endif %}>{{ sp.name }}</option>
+                {% endfor %}
+            </select>
+        </label>
+
+        <label>Место не ниже:
+            <input type="number" name="max_place" value="{{ max_place }}" min="1" placeholder="Например: 3">
+        </label>
+
+        <button type="submit">Применить фильтры</button>
+        <a href="/" class="reset-link">Сбросить</a>
+    </form>
+
+    <h2>Справочник: Спортсмены</h2>
+    <table>
+        <tr><th>ID</th><th>ФИО</th><th>Возраст</th><th>Город</th></tr>
+        {% for s in sportsmen %}
+        <tr><td>{{ s.id }}</td><td>{{ s.full_name }}</td><td>{{ s.age }}</td><td>{{ s.city or "—" }}</td></tr>
+        {% else %}
+        <tr><td colspan="4">Спортсмены по заданному фильтру не найдены.</td></tr>
+        {% endfor %}
+    </table>
+
+    <h2>Главная таблица: Протоколы выступлений</h2>
+    <table>
+        <tr><th>ID</th><th>Турнир</th><th>Вид спорта</th><th>Спортсмен</th><th>Дата</th><th>Место</th><th>Балл</th></tr>
+        {% for r in results %}
+        <tr>
+            <td>{{ r.id }}</td>
+            <td>{{ r.tournament_name }}</td>
+            <td>{{ r.sport.name if r.sport else "—" }}</td>
+            <td>{{ r.sportsman.full_name if r.sportsman else "—" }}</td>
+            <td>{{ r.event_date }}</td>
+            <td>{{ r.place }}</td>
+            <td>{{ r.score }}</td>
+        </tr>
+        {% else %}
+        <tr><td colspan="7">Протоколы по заданному фильтру не найдены.</td></tr>
+        {% endfor %}
+    </table>
+</body>
+</html>

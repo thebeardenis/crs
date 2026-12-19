@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Flask: Анализ и фильтрация данных (psycopg2)</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 24px; background: #f8fafc; }
+        table { border-collapse: collapse; width: 100%; background: #fff; margin-bottom: 24px; }
+        th, td { border: 1px solid #cbd5e1; padding: 8px 12px; text-align: left; }
+        th { background: #047857; color: #fff; }
+        a.nav { display: inline-block; padding: 8px 14px; background: #2563eb; color: #fff; text-decoration: none; border-radius: 5px; margin-bottom: 16px; }
+        .filter-form { background: #d1fae5; padding: 12px; border-radius: 6px; margin-bottom: 16px; display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+        .filter-form input, .filter-form select { padding: 6px 10px; border: 1px solid #6ee7b7; border-radius: 4px; background: #fff; }
+        .filter-form button { padding: 6px 14px; background: #047857; color: #fff; border: none; border-radius: 4px; cursor: pointer; }
+        .reset-link { color: #064e3b; text-decoration: underline; font-size: 14px; }
+    </style>
+</head>
+<body>
+    <h1>Анализ данных PostgreSQL (Сырые SQL-запросы через psycopg2)</h1>
+    <a href="/" class="nav">← Вернуться к чтению таблиц (ORM)</a>
+
+    <form method="get" action="/analytics" class="filter-form">
+        <label>Вид спорта:
+            <select name="sport_id">
+                <option value="">-- Все виды спорта --</option>
+                {% for sp in all_sports %}
+                <option value="{{ sp[0] }}" {% if sport_id == sp[0]|string %}selected{% endif %}>{{ sp[1] }}</option>
+                {% endfor %}
+            </select>
+        </label>
+
+        <label>Минимум выступлений:
+            <input type="number" name="min_starts" value="{{ min_starts }}" min="0" placeholder="Например: 1">
+        </label>
+
+        <button type="submit">Фильтровать аналитику</button>
+        <a href="/analytics" class="reset-link">Сбросить</a>
+    </form>
+
+    <h2>1. Сводная статистика по видам спорта</h2>
+    <table>
+        <tr><th>Вид спорта</th><th>Количество выступлений</th><th>Средний балл</th><th>Лучшее место</th></tr>
+        {% for row in sport_stats %}
+        <tr>
+            <td>{{ row[0] }}</td>
+            <td>{{ row[1] }}</td>
+            <td>{{ row[2] }}</td>
+            <td>{{ row[3] if row[3] else "Нет стартов" }}</td>
+        </tr>
+        {% else %}
+        <tr><td colspan="4">Нет данных по выбранным условиям.</td></tr>
+        {% endfor %}
+    </table>
+
+    <h2>2. Рейтинг спортсменов по сумме баллов</h2>
+    <table>
+        <tr><th>Спортсмен</th><th>Город</th><th>Участий в турнирах</th><th>Сумма баллов</th><th>Лучшее место</th></tr>
+        {% for row in sportsman_stats %}
+        <tr>
+            <td>{{ row[0] }}</td>
+            <td>{{ row[1] if row[1] else "—" }}</td>
+            <td>{{ row[2] }}</td>
+            <td>{{ row[3] }}</td>
+            <td>{{ row[4] if row[4] else "Нет стартов" }}</td>
+        </tr>
+        {% else %}
+        <tr><td colspan="5">Нет спортсменов с таким количеством выступлений.</td></tr>
+        {% endfor %}
+    </table>
+</body>
+</html>

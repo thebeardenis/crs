@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Удаление участия</title>
+</head>
+<body>
+    <h1>Удалить запись об участии спортсмена «{{ item.sportsman.full_name }}» в «{{ item.competition.title }}»?</h1>
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit">Да, удалить</button>
+        <a href="{% url 'db_participation_list' %}">Отмена</a>
+    </form>
+</body>
+</html>

@@ -1,0 +1,79 @@
+{% extends 'v3/base_v3.html' %}
+
+{% block title %}Протоколы выступлений (Главная таблица){% endblock %}
+
+{% block content %}
+<h1 xmlns:s.id xmlns:s.id xmlns:s.id xmlns:s.id>Протоколы выступлений спортсменов (Главная таблица)</h1>
+    <p>
+        <a href="{% url 'v3_result_create' %}" class="btn btn-green">+ Добавить протокол выступления</a>
+        <a href="{% url 'v3_directories' %}" class="btn">Управление справочниками (Спортсмены, Виды спорта, Регламенты 1:1)</a>
+    </p>
+
+    <form method="get" class="filter-box">
+        <input type="text" name="q" value="{{ query }}" placeholder="Поиск по названию турнира..." style="max-width: 240px;">
+        <select name="sport" style="max-width: 200px;">
+            <option value="">-- Все виды спорта --</option>
+            {% for s in sports %}
+                <option value="{{ s.id }}" {% if selected_sport == s.id|stringformat:"s" %}selected{% endif %}>{{ s.name }}</option>
+            {% endfor %}
+        </select>
+        <select name="level" style="max-width: 220px;">
+            <option value="">-- Все уровни турниров --</option>
+            {% for code, label in levels %}
+                <option value="{{ code }}" {% if selected_level == code %}selected{% endif %}>{{ label }}</option>
+            {% endfor %}
+        </select>
+        <button type="submit" class="btn">Найти</button>
+        <button type="submit" name="export" value="1" class="btn btn-green">Выгрузить в Excel (.xlsx)</button>
+        <a href="{% url 'v3_results_list' %}" class="btn btn-gray">Сбросить</a>
+    </form>
+
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Турнир и уровень</th>
+                <th>Дата и время</th>
+                <th>Спортсмен (M:1)</th>
+                <th>Вид спорта (M:1)</th>
+                <th>Место / Балл</th>
+                <th>Файл протокола / Архив</th>
+                <th>Действия</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for r in results %}
+            <tr>
+                <td>{{ r.id }}</td>
+                <td>
+                    <b>{{ r.tournament_name }}</b><br>
+                    <small>{{ r.get_level_display }}</small>
+                </td>
+                <td>{{ r.event_date }}<br><small>{{ r.start_time }}</small></td>
+                <td>{{ r.sportsman.full_name }} ({{ r.sportsman.rank.code }})</td>
+                <td>{{ r.sport.name }}</td>
+                <td><b>{{ r.place }} место</b><br><small>Балл: {{ r.score }}</small></td>
+                <td>
+                    {% if r.protocol_file %}
+                        <a href="{{ r.protocol_file.url }}" target="_blank">Скачать протокол</a><br>
+                    {% else %}
+                        <small>Файл не прикреплён</small><br>
+                    {% endif %}
+                    {% if r.archive_path %}
+                        <small title="{{ r.archive_path }}">Архив выбран</small>
+                    {% endif %}
+                </td>
+                <td>
+                    <a href="{% url 'v3_result_update' r.pk %}" class="btn">Изменить</a>
+                    <a href="{% url 'v3_result_delete' r.pk %}" class="btn btn-red">Удалить</a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="8">Записей пока нет. Сначала проверьте наличие спортсменов и видов спорта в справочниках, затем добавьте протокол.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}
